@@ -973,12 +973,16 @@ sensor:
 #    grid_rating_current:
 #      id: grid_rating_current
 #      name: grid_rating_current
-    ac_output_apparent_power:
-      id: INV1_ac_output_apparent_power
-      name: "AC_W"    
+    # Wirkleistung in W (vorher stand hier faelschlich die Scheinleistung)
+    ac_output_active_power:
+      id: INV1_ac_output_active_power
+      name: "AC_W"
       unit_of_measurement: "W"
+      device_class: "power"
       state_class: "measurement"
-      accuracy_decimals: 0    
+      accuracy_decimals: 0
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/ac_out_w"
       web_server:
         sorting_weight: 11
@@ -986,23 +990,43 @@ sensor:
         
   # PIP hat keinen strom?!
       
-#    ac_output_active_power:
-#      id: INV1_ac_output_active_power
-#      name: "AC_VA"
-#      unit_of_measurement: "VA"
-#      state_class: "measurement"
-#      accuracy_decimals: 0    
-#      state_topic: "INV_G1/ac_out_va"
-#      web_server:
-#        sorting_weight: 91
-#        sorting_group_id: sg_inv1
-    
+    # Scheinleistung in VA
+    ac_output_apparent_power:
+      id: INV1_ac_output_apparent_power
+      name: "AC_VA"
+      unit_of_measurement: "VA"
+      device_class: "apparent_power"
+      state_class: "measurement"
+      accuracy_decimals: 0
+      filters:
+        - filter_out: nan
+      state_topic: "INV_G1/ac_out_va"
+      web_server:
+        sorting_weight: 14
+        sorting_group_id: sg_inv1
+
+    # Entladestrom (batta ist nur der Ladestrom)
+    battery_discharge_current:
+      id: INV1_BATT_DIS_A
+      name: "BATT_DIS_A"
+      unit_of_measurement: "A"
+      state_class: "measurement"
+      accuracy_decimals: 0
+      filters:
+        - filter_out: nan
+      state_topic: "INV_G1/batt_dis_a"
+      web_server:
+        sorting_weight: 35
+        sorting_group_id: sg_inv1
+
     ac_output_voltage:
       id: INV1_ac_output_voltage
       name: "AC_V"
       unit_of_measurement: "V"
       state_class: "measurement"
       accuracy_decimals: 0    
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/ac_out_v"
       web_server:
         sorting_weight: 21
@@ -1040,6 +1064,8 @@ sensor:
       unit_of_measurement: "W"
       state_class: "measurement"
       accuracy_decimals: 0
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/pv1w"
       web_server:
         sorting_weight: 12
@@ -1051,6 +1077,8 @@ sensor:
       unit_of_measurement: "V"
       state_class: "measurement"
       accuracy_decimals: 1
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/pv1v"
       web_server:
         sorting_weight: 22
@@ -1063,6 +1091,8 @@ sensor:
       unit_of_measurement: "W"
       state_class: "measurement"
       accuracy_decimals: 0
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/pv2w"
       web_server:
         sorting_weight: 13
@@ -1074,6 +1104,8 @@ sensor:
       unit_of_measurement: "V"
       state_class: "measurement"
       accuracy_decimals: 1
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/pv2v"
       web_server:
         sorting_weight: 23
@@ -1088,6 +1120,8 @@ sensor:
       unit_of_measurement: "A"
       state_class: "measurement"
       accuracy_decimals: 2
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/batta"
       web_server:
         sorting_weight: 34
@@ -1099,6 +1133,8 @@ sensor:
       unit_of_measurement: "V"
       state_class: "measurement"
       accuracy_decimals: 1    
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/battv"
       web_server:
         sorting_weight: 24
@@ -1112,6 +1148,8 @@ sensor:
       id:  INV1_TEMP_IGBT
       unit_of_measurement: "°C"
       accuracy_decimals: 1
+      filters:
+        - filter_out: nan
       state_topic: "INV_G1/tempac"
       web_server:
         sorting_weight: 17
